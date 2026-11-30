@@ -23,8 +23,8 @@ class vehiculo{
 		void setIdentificador(string IDN);
 		void setPlaca(string P);
 		void setMarca(string M);
-		string Disponibilidad(int D[]);
-		void ListaVehiculosDisponibles(int D[]);
+		string Disponibilidad();
+		void ListaVehiculosDisponibles();
 		void Reservar(string r);
 		void CancelarReserva(string R);
 };
@@ -34,6 +34,7 @@ void vehiculo :: ConsultarDatos(){
 	cout << "Numero de placa: " << placa << endl;
 	cout << "Marca del vehiculo: " << marca << endl;
 	cout << "Estado de reserva: " << estado << endl; 
+	cout << "------------------------------------------------\n";
 } 
 
 string vehiculo :: getIdentificador(){
@@ -60,7 +61,7 @@ void vehiculo :: setMarca(string M){
 	marca = M;
 }
 
-string vehiculo :: Disponibilidad(int D[]){
+string vehiculo :: Disponibilidad(){
 	if(D[0] <= 0 || D[1] <= 0 || D[2] <= 0){
 		estado = "No Disponible";
 		return estado;
@@ -69,14 +70,17 @@ string vehiculo :: Disponibilidad(int D[]){
 	return estado;
 }
 
-void vehiculo :: ListaVehiculosDisponibles(int D[]){
+void vehiculo :: ListaVehiculosDisponibles(){
 	if(contEstado >= 0){
 		cout << "Vehiculos de la flota: " << contEstado << endl;
 		cout << "Carros: " << D[0] << endl;
 		cout << "Helicopteros: " << D[1] << endl;
 		cout << "Lanchas: " << D[2] << endl;
+		cout << "------------------------------------------------\n";
 	}else{
+		cout << "-----------------------------------------------------------------\n";
 		cout << "No hay vehiculos disponibles. Reserve uno o salga del sistema." << endl;
+		cout << "-----------------------------------------------------------------\n";
 	}
 }
  
@@ -85,16 +89,24 @@ void vehiculo :: Reservar(string r){
 		contEstado--;
 		D[0]--;
 		cout << "Reservado. Vehiculo terrestre." << endl;
+		cout << "------------------------------------------------\n";
+		estado = "Disponible";
 	}else if(D[1] > 0 && r == "Aereo"){
 		contEstado--;
 		D[1]--;
 		cout << "Reservado. Vehiculo aereo." << endl; 
+		cout << "------------------------------------------------\n";
+		estado = "Disponible";
 	}else if(D[2] > 0 && r == "Maritimo"){
 		contEstado--;
 		D[2]--;
-		cout << "Reservado. Vehiculo maritimo." << endl; 
+		cout << "Reservado. Vehiculo maritimo." << endl;
+		cout << "------------------------------------------------\n"; 
+		estado = "Disponible";
 	}else{
+		cout << "------------------------------------------------\n";
 		cout << "No hay reservas disponibles." << endl;
+		cout << "------------------------------------------------\n";
 	}
 }
 void vehiculo :: CancelarReserva(string R){
@@ -102,16 +114,24 @@ void vehiculo :: CancelarReserva(string R){
 		contEstado++;
 		D[0]++;
 		cout << "Reserva cancelada" << endl;
+		cout << "------------------------------------------------\n";
+		estado = "No Disponible";
 	}else if (R == "Aereo"){
 		contEstado++;
 		D[1]++;
 		cout << "Reserva cancelada" << endl;
+		cout << "------------------------------------------------\n";
+		estado = "No Disponible";
 	}else if(R == "Maritimo"){
 		contEstado++;
 		D[3]++;
 		cout << "Reserva cancelada" << endl;
+		cout << "------------------------------------------------\n";
+		estado = "No Disponible";
 	}else{
+		cout << "----------------------------------------------------------------\n";
 		cout << "No se encontraron resultados. Vuelva a escribir su respuesta." << endl;
+		cout << "----------------------------------------------------------------\n";
 	}
 }
 
@@ -155,6 +175,7 @@ void Terrestre :: Consul1(){
 	cout << "Tipo de transmision: " << transmision << endl; 
 	cout << "Numero de ruedas: " << ruedas << endl; 
 	cout << "Numero de puertas: " << puertas << endl;  
+	cout << "------------------------------------------------\n";
 }
 
 void Terrestre :: setVelocidad(float v){
@@ -212,15 +233,16 @@ struct VehiculoTerrestreCaracteristicas{
 
 int main(){
 	Terrestre v1;
-	int c = 0, op; //recordar quitar el "c", ya que eso lo aplicara el "op" con "7. salir del sistema" 
+	int c = 0, op; 
 	struct VehiculoTerrestreCaracteristicas veh1;
+	string vt;
 	cout << "------------------------------------------------\n";
-	cout << "		 SISTEMA_VEHICULOS TERRESTRES\n";
+	cout << "	 SISTEMA_VEHICULOS_TERRESTRES\n";
 	cout << "------------------------------------------------\n";
 	cout << "1. Registrar Vehiculos" << endl;
 	cout << "2. Listar Vehiculos Disponibles" << endl;
 	cout << "3. Consultar Vehiculos Terrestres" << endl;
-	cout << "4. Reservar un Vehiculos" << endl;
+	cout << "4. Reservar un Vehiculo" << endl;
 	cout << "5. Cancelar una Reserva" << endl;
 	cout << "6. Mostrar Estado de la Flota" << endl;
 	cout << "7. Salir del Sistema" << endl;
@@ -229,6 +251,7 @@ int main(){
 	cout << "------------------------------------------------\n";
 	do{
 		cout << "Elija una opcion: "; cin >> op;
+		cout << "------------------------------------------------\n";
 		switch(op){
 			case 1: 
 				cout << "	Identificador del vehiculo: "; cin >> veh1.identificador; v1.setIdentificador(veh1.identificador);
@@ -243,6 +266,22 @@ int main(){
 				cout << "------------------------------------------------------------------------------\n";
 				v1.Consul1();
 				break;
+			case 2:
+				v1.ListaVehiculosDisponibles(); cout << "-----------------------------------------\n"; break;
+			case 3:
+				v1.Consul1(); cout << "-----------------------------------------\n"; break;
+			case 4:
+				cout << "	Elige un vehiculo a reservar: "; cin >> vt; 
+				cout << "------------------------------------------\n"; v1.Reservar(vt); break;
+			case 5:
+				cout << "	vehiculo a no reservar: "; cin >> vt; 
+				cout << "------------------------------------------\n"; v1.CancelarReserva(vt); break;
+			case 6: 
+				cout << "Vehiculo " << v1.Disponibilidad() << endl; cout << "------------------------------------------\n"; break;
+			case 7: 
+				c = 1;
+			default:
+				c = 1; 
 		}
 	}while(c != 1);
 	return 0;
