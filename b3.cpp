@@ -74,12 +74,13 @@ void vehiculo :: setMarca(string M){
 }
 
 string vehiculo :: Disponibilidad(){
+	string k;
 	if(D[0] <= 0 || D[1] <= 0 || D[2] <= 0){
-		estado = "No Disponible";
-		return estado;
+		k = "No Disponible/es";
+		return k;
 	}
-	estado = "Disponible";
-	return estado;
+	k = "Disponible/es";
+	return k;
 }
 
 void vehiculo :: ListaVehiculosDisponibles(){
